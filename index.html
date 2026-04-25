@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What Would You Do With India's Best Harbour?</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink: #08111f;
+  --deep: #040c18;
+  --teal: #0d7a7a;
+  --aqua: #1ab8b8;
+  --gold: #e8a832;
+  --fog: #c8d8e8;
+  --muted: #6a8faa;
+  --white: #ffffff;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--ink);
+  color: var(--fog);
+  font-family: 'DM Mono', monospace;
+  font-size: 14px;
+  line-height: 1.8;
+  overflow-x: hidden;
+}
+
+/* ── HERO ─────────────────────────── */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 5rem 3rem;
+  position: relative;
+  overflow: hidden;
+  background: var(--deep);
+}
+
+/* animated grid */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(26,184,184,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(26,184,184,0.05) 1px, transparent 1px);
+  background-size: 50px 50px;
+  animation: gridDrift 20s linear infinite;
+}
+
+@keyframes gridDrift {
+  0% { background-position: 0 0; }
+  100% { background-position: 50px 50px; }
+}
+
+/* glow */
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: -20%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80%;
+  height: 60%;
+  background: radial-gradient(ellipse, rgba(13,122,122,0.2) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 800px;
+}
+
+.eyebrow {
+  font-size: 9px;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--aqua);
+  margin-bottom: 2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.eyebrow::before {
+  content: '';
+  width: 30px;
+  height: 1px;
+  background: var(--aqua);
+  display: inline-block;
+}
+
+h1 {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: clamp(2.8rem, 8vw, 6rem);
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+  color: var(--white);
+  margin-bottom: 2rem;
+}
+
+h1 em {
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+  color: var(--aqua);
+  font-weight: 400;
+}
+
+h1 .gold { color: var(--gold); }
+
+.hero-desc {
+  max-width: 520px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.9;
+  border-left: 2px solid rgba(26,184,184,0.3);
+  padding-left: 1rem;
+  margin-bottom: 3rem;
+}
+
+.scroll-hint {
+  font-size: 10px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: rgba(106,143,170,0.5);
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  animation: pulse 2.5s ease-in-out infinite;
+}
+
+.scroll-hint::after {
+  content: '↓';
+  font-size: 14px;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+/* ── QUOTES ────────────────────────── */
+.quotes {
+  padding: 5rem 3rem;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.quotes-label {
+  font-size: 9px;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 2.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.quotes-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgba(26,184,184,0.15);
+}
+
+.quote-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5px;
+  background: rgba(26,184,184,0.08);
+  border: 1px solid rgba(26,184,184,0.08);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.quote-card {
+  background: rgba(8,17,31,0.95);
+  padding: 2rem;
+  transition: background 0.2s;
+}
+
+.quote-card:hover {
+  background: rgba(13,122,122,0.08);
+}
+
+.quote-card blockquote {
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+  font-size: 1.1rem;
+  color: var(--fog);
+  line-height: 1.6;
+  margin-bottom: 0.75rem;
+}
+
+.quote-card blockquote::before {
+  content: '"';
+  font-size: 2.5rem;
+  line-height: 0;
+  vertical-align: -0.4em;
+  color: var(--aqua);
+  opacity: 0.4;
+  margin-right: 0.15em;
+  font-family: 'Instrument Serif', serif;
+}
+
+.quote-attr {
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ── CONTEXT STRIP ─────────────────── */
+.context {
+  border-top: 1px solid rgba(26,184,184,0.08);
+  border-bottom: 1px solid rgba(26,184,184,0.08);
+  padding: 4rem 3rem;
+  background: rgba(4,12,24,0.6);
+}
+
+.context-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 4rem;
+  align-items: start;
+}
+
+.context-label {
+  font-size: 9px;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--gold);
+  padding-top: 4px;
+}
+
+.context-body p {
+  font-family: 'Instrument Serif', serif;
+  font-size: 1.15rem;
+  color: var(--fog);
+  line-height: 1.7;
+  margin-bottom: 1rem;
+}
+
+.context-body p:last-child { margin: 0; }
+
+.context-body strong {
+  color: var(--gold);
+  font-style: italic;
+  font-weight: 400;
+}
+
+/* stats row */
+.stats {
+  display: flex;
+  gap: 3rem;
+  flex-wrap: wrap;
+  margin-top: 2rem;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(26,184,184,0.1);
+}
+
+.stat-val {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--aqua);
+  line-height: 1;
+}
+
+.stat-lbl {
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 0.3rem;
+}
+
+/* ── PROMPTS ───────────────────────── */
+.prompts {
+  padding: 5rem 3rem;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.prompts-label {
+  font-size: 9px;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 2.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.prompts-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgba(26,184,184,0.15);
+}
+
+.prompt-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  background: rgba(26,184,184,0.06);
+  border: 1px solid rgba(26,184,184,0.08);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.prompt-item {
+  background: rgba(8,17,31,0.95);
+  padding: 1.5rem 1.75rem;
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 1rem;
+  align-items: start;
+  transition: background 0.2s;
+}
+
+.prompt-item:hover { background: rgba(13,122,122,0.07); }
+
+.prompt-num {
+  font-size: 10px;
+  color: var(--aqua);
+  padding-top: 2px;
+  opacity: 0.6;
+}
+
+.prompt-q {
+  font-family: 'Instrument Serif', serif;
+  font-size: 1rem;
+  color: var(--white);
+  margin-bottom: 0.3rem;
+}
+
+.prompt-hint {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* ── CTA ───────────────────────────── */
+.cta-section {
+  padding: 5rem 3rem 6rem;
+  text-align: center;
+  position: relative;
+}
+
+.cta-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(26,184,184,0.3), transparent);
+}
+
+.cta-glow {
+  position: absolute;
+  top: 30%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 500px;
+  height: 300px;
+  background: radial-gradient(ellipse, rgba(26,184,184,0.07) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.cta-inner { position: relative; z-index: 1; }
+
+.cta-pre {
+  font-size: 9px;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 1.5rem;
+}
+
+.cta-heading {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 800;
+  color: var(--white);
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  margin-bottom: 1rem;
+}
+
+.cta-heading em {
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+  color: var(--aqua);
+  font-weight: 400;
+}
+
+.cta-sub {
+  max-width: 440px;
+  margin: 0 auto 3rem;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+/* THE BUTTON */
+.cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: var(--aqua);
+  color: var(--ink);
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 1.1rem 2.5rem;
+  border-radius: 3px;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.15s;
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255,255,255,0.1);
+  transform: translateX(-100%);
+  transition: transform 0.3s;
+}
+
+.cta-btn:hover::before { transform: translateX(0); }
+.cta-btn:hover { transform: translateY(-2px); }
+
+.cta-btn-arrow { font-size: 16px; }
+
+.cta-note {
+  margin-top: 1.25rem;
+  font-size: 10px;
+  color: rgba(106,143,170,0.4);
+  letter-spacing: 0.1em;
+}
+
+/* ── FOOTER ────────────────────────── */
+footer {
+  padding: 2rem 3rem;
+  border-top: 1px solid rgba(26,184,184,0.06);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: gap;
+  gap: 1rem;
+}
+
+footer p {
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(106,143,170,0.35);
+}
+
+/* ── RESPONSIVE ─────────────────────── */
+@media (max-width: 640px) {
+  .hero, .quotes, .context, .prompts, .cta-section { padding-left: 1.5rem; padding-right: 1.5rem; }
+  .quote-grid { grid-template-columns: 1fr; }
+  .context-inner { grid-template-columns: 1fr; gap: 1.5rem; }
+  footer { flex-direction: column; }
+}
+
+/* ── FADE IN ─────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.eyebrow { animation: fadeUp 0.6s ease both; }
+h1       { animation: fadeUp 0.7s 0.1s ease both; }
+.hero-desc { animation: fadeUp 0.7s 0.22s ease both; }
+.scroll-hint { animation: fadeUp 0.7s 0.35s ease both; }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">Cochin Port Authority &nbsp;·&nbsp; Open Brainstorm &nbsp;·&nbsp; 2026</div>
+    <h1>What Would<br>You Do With<br>India's <em>Finest</em><br><span class="gold">Harbour?</span></h1>
+    <p class="hero-desc">The Ministry of Ports, Shipping & Waterways has asked every major port to think differently about productivity. We're asking the same question — but wider. Engineers, academics, students, citizens: your ideas matter here.</p>
+    <div class="scroll-hint">Read on, then share your idea</div>
+  </div>
+</section>
+
+<!-- QUOTES -->
+<section class="quotes">
+  <div class="quotes-label">What the world says about ports</div>
+  <div class="quote-grid">
+
+    <div class="quote-card">
+      <blockquote>The world did not change because of the ship. It changed because of the box.</blockquote>
+      <div class="quote-attr">Marc Levinson — The Box (2006)</div>
+    </div>
+
+    <div class="quote-card">
+      <blockquote>From the upper floor of my house, I look down on the finest harbour in the East.</blockquote>
+      <div class="quote-attr">Sir Robert Bristow, speaking to the BBC — 1939, on Cochin</div>
+    </div>
+
+    <div class="quote-card">
+      <blockquote>Ports that transformed themselves did so because someone believed transformation was possible.</blockquote>
+      <div class="quote-attr">Port Economics, Management and Policy — porteconomicsmanagement.org</div>
+    </div>
+
+    <div class="quote-card">
+      <blockquote>Speed is no longer a bonus. In global trade, it is a requirement.</blockquote>
+      <div class="quote-attr">VIZION TradeView — Port Performance Report, 2025</div>
+    </div>
+
+    <div class="quote-card">
+      <blockquote>The weakest link in most ports is not the crane. It is the road outside the gate.</blockquote>
+      <div class="quote-attr">Maritime Economics & Logistics — Hinterland Transport Review</div>
+    </div>
+
+    <div class="quote-card">
+      <blockquote>Colombo alone handles 2.5 million TEUs of India-bound cargo annually that should never leave Indian shores.</blockquote>
+      <div class="quote-attr">Ministry of Ports, Shipping & Waterways — Government Estimate, 2024</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTEXT -->
+<section class="context">
+  <div class="context-inner">
+    <div class="context-label">The Situation</div>
+    <div class="context-body">
+      <p>Cochin Port sits on one of the world's great natural harbours. We have a transhipment terminal at Vallarpadam, a shipyard next door, and a city behind us that produces engineers, mariners, and thinkers.</p>
+      <p>We also have a channel that's 1.5 metres too shallow for the world's largest ships. A dwell time gap that costs exporters time and money. And a rival port — Vizhinjam — coming online a few nautical miles south.</p>
+      <p><strong>The question isn't whether Cochin Port will change. It's who shapes that change.</strong></p>
+
+      <div class="stats">
+        <div>
+          <div class="stat-val">3M</div>
+          <div class="stat-lbl">TEUs India loses to foreign ports annually</div>
+        </div>
+        <div>
+          <div class="stat-val">14.5m</div>
+          <div class="stat-lbl">Current channel draft vs 16m needed</div>
+        </div>
+        <div>
+          <div class="stat-val">49%</div>
+          <div class="stat-lbl">Avg capacity utilisation — Indian major ports</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROMPTS -->
+<section class="prompts">
+  <div class="prompts-label">Think about this</div>
+  <div class="prompt-list">
+
+    <div class="prompt-item">
+      <div class="prompt-num">01</div>
+      <div>
+        <div class="prompt-q">What's one thing that slows cargo down — and how would you fix it?</div>
+        <div class="prompt-hint">Could be documentation, dredging, road access, customs, equipment, anything.</div>
+      </div>
+    </div>
+
+    <div class="prompt-item">
+      <div class="prompt-num">02</div>
+      <div>
+        <div class="prompt-q">Is there a technology — AI, sensors, automation, blockchain — that isn't being used here but should be?</div>
+        <div class="prompt-hint">Global examples welcome. Singapore, Rotterdam, Shanghai — what are they doing that we aren't?</div>
+      </div>
+    </div>
+
+    <div class="prompt-item">
+      <div class="prompt-num">03</div>
+      <div>
+        <div class="prompt-q">How do we compete with Colombo and Singapore for transhipment traffic?</div>
+        <div class="prompt-hint">On cost, speed, connectivity, green credentials, or something else entirely.</div>
+      </div>
+    </div>
+
+    <div class="prompt-item">
+      <div class="prompt-num">04</div>
+      <div>
+        <div class="prompt-q">What should Cochin Port be doing with its land and location that it currently isn't?</div>
+        <div class="prompt-hint">Ship repair, cold chain, blue economy, logistics zones, renewable energy — open field.</div>
+      </div>
+    </div>
+
+    <div class="prompt-item">
+      <div class="prompt-num">05</div>
+      <div>
+        <div class="prompt-q">What would make Cochin Port a place the next generation of engineers actually wants to work?</div>
+        <div class="prompt-hint">Culture, innovation, research partnerships, career pathways — think beyond infrastructure.</div>
+      </div>
+    </div>
+
+    <div class="prompt-item">
+      <div class="prompt-num">06</div>
+      <div>
+        <div class="prompt-q">Wild card: What's the idea nobody is talking about?</div>
+        <div class="prompt-hint">Unconventional is welcome. First principles. Something you read somewhere that stuck.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-glow"></div>
+  <div class="cta-inner">
+    <div class="cta-pre">Your turn</div>
+    <div class="cta-heading">One idea.<br><em>That's all it takes.</em></div>
+    <p class="cta-sub">Robert Bristow had one idea — dredge the lake floor and build an island. It created the port we work in today. Your idea doesn't have to be that big. It just has to be honest.</p>
+
+    <!-- ↓↓ REPLACE THE # WITH YOUR GOOGLE FORM LINK ↓↓ -->
+    <a href="https://forms.gle/uzwBgRcKdztUTvFXA" class="cta-btn" target="_blank">
+      Share your idea
+      <span class="cta-btn-arrow">→</span>
+    </a>
+
+    <div class="cta-note">Takes 5 minutes &nbsp;·&nbsp; No login required &nbsp;·&nbsp; All ideas welcome</div>
+  </div>
+</section>
+
+<footer>
+  <p>Cochin Port Authority &nbsp;·&nbsp; </p>
+  <p>Productivity Innovation Initiative &nbsp;·&nbsp; </p>
+</footer>
+
+</body>
+</html>
